@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Privacy - SecretSantaFest</title>
+    <meta name="description" content="SecretSantaFest runs entirely in your browser. Your employee list is never uploaded. Here is exactly how, and how to verify it." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#b3261e" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/season-init.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-in"><a class="brand" href="/">&#127873; SecretSantaFest</a><a href="/">Start a draw</a></div>
+    </header>
+    <main class="wrap prose">
+      <h1>Your list never leaves your browser</h1>
+      <p class="lead">SecretSantaFest has no backend for your list. No server receives your names, emails, phone numbers or pairings, because there is nowhere to send them. The only thing that ever reaches a server is feedback you choose to send, described below.</p>
+
+      <div class="card">
+        <h2>What happens to your data</h2>
+        <ul>
+          <li>Your file is read on your own device. Parsing, the draw and link creation all run in your browser.</li>
+          <li>The app sets no cookies and has no database. Your list lives only in the open tab and is gone when you close it. The only things kept in your browser are small settings: whether the festive look is on, that you have seen the guide, and which mail service you picked. Groups and history are saved only if you press the buttons for that (see below).</li>
+          <li>No login, no account, no email collected.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>How reveal links stay private</h2>
+        <p>Each person's link contains only their own giftee, encrypted with AES-GCM. The data sits after the <code>#</code> in the link. Browsers never send that part to any server, not even ours.</p>
+        <p><strong>The link itself is the secret.</strong> Anyone who has a person's link can open it, so send it only to that person. A link cannot reveal anyone else's giftee.</p>
+        <p>The organizer can see all pairs on screen unless they choose "Hide pairs from me". Hiding only changes what is displayed. The organizer still handles the links.</p>
+      </div>
+
+      <div class="card">
+        <h2>Fairness proof</h2>
+        <p>The draw uses your browser's secure random generator. After the draw you get a code, which is a SHA-256 hash of the pairings plus a secret salt. Post the code before the reveal, then show the salt afterwards. Anyone can recompute the hash and confirm the pairings were not changed. It proves nothing was altered after the draw.</p>
+      </div>
+
+      <div class="card">
+        <h2>Verify it yourself</h2>
+        <ol>
+          <li>Open your browser's developer tools (F12) and go to the <strong>Network</strong> tab.</li>
+          <li>Upload a list and run a draw.</li>
+          <li>You will see no request carrying your names, emails or links. Only the page's own files load.</li>
+        </ol>
+        <p>The page code also runs in your browser, so you can read it in the developer tools.</p>
+      </div>
+
+      <div class="card">
+        <h2>Hosting and logs</h2>
+        <p>The site files are served by Cloudflare. Like any web host, Cloudflare keeps standard access logs such as IP address, time and page requested. Your list and the part of a link after the <code>#</code> are never part of those requests.</p>
+      </div>
+
+      <div class="card">
+        <h2>Analytics</h2>
+        <p>If analytics are enabled, they use a privacy-friendly counter without cookies that records only that a draw happened and the group size. They never include names, emails or the fragment of any link.</p>
+      </div>
+
+      <div class="card">
+        <h2>Saved groups and history (optional)</h2>
+        <p>If you press "Save as group" or "Remember these as gone", those names are saved in this browser's own storage so you can reuse them. They are never sent anywhere. A group saved while an event date is set is removed automatically the day after that date, and "already went" history is forgotten after 90 days. You can also delete a group from the home page, or use "Clear saved data" in the footer to remove everything at once.</p>
+        <p>The app can also keep a copy of its own pages for offline use. That cache holds the app, never your names or reveal links.</p>
+      </div>
+
+      <div class="card">
+        <h2>Embeds and shared links</h2>
+        <p>If you embed a tool on another site, it still runs entirely in the visitor's browser. The embedding site cannot read what is typed into it.</p>
+      </div>
+
+      <div class="card">
+        <h2>Gift ideas</h2>
+        <p>The "Get 5 ideas" button picks suggestions on your own device from a built-in list. What you type is never sent anywhere. The Amazon.in and Flipkart links are plain search links that open in a new tab only if you click them.</p>
+      </div>
+
+      <div class="card">
+        <h2>Reminders</h2>
+        <ul>
+          <li>WhatsApp sharing opens WhatsApp with the link pre-filled. WhatsApp sees that message, as with any message you send.</li>
+          <li>The Email button opens your own mail app with the message ready. It goes through your email provider, and nothing is sent through our site.</li>
+          <li>Downloaded CSV files and printed chits contain links. Keep them safe and delete them after the event.</li>
+          <li>Use "Wipe everything now" on the share screen to clear the page at any time.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Browser extension</h2>
+        <p>The SecretSantaFest extension for Chrome and Edge keeps your list and event details in the browser's own local storage on your device. It does not sync them, send them anywhere, run remote code, or make network requests of its own. It uses these permissions only for the stated purpose: <strong>storage</strong> to remember your list, <strong>contextMenus</strong> for the right-click "Add to Santa draw" item, <strong>notifications</strong> and <strong>alarms</strong> for gift and reveal reminders and the badge countdown, and <strong>activeTab</strong> with <strong>scripting</strong> to read the text you selected on the current tab, only when you press the button. "Open full app" passes names to this site in the part of the address after the <code>#</code>, which is never sent to a server.</p>
+      </div>
+
+      <div class="card">
+        <h2>Feedback form</h2>
+        <p>If you use the feedback form, the message you type, your rating, the page you were on and your email (only if you add it) are sent to the maker's inbox through the email service Resend. We use them only to read and answer your feedback, and we do not add them to any list. Never type a colleague's personal details into it. The form never includes your list or your links.</p>
+      </div>
+
+      <div class="card">
+        <h2>Support pop-up</h2>
+        <p>The "Buy me a coffee" pop-up is optional. It shows a UPI code only after you click it. Payments are made in your own UPI app and handled by your bank, not by this site, and nothing about you is sent to us when the pop-up is shown.</p>
+      </div>
+
+      <div class="card">
+        <h2>Who runs this</h2>
+        <p>SecretSantaFest is run by Akash Bhalshankar, India. It is meant for adults using it at work or with friends, not for children.</p>
+      </div>
+
+      <div class="card">
+        <h2>What we hold and for how long</h2>
+        <p>We hold very little: the standard hosting logs kept by Cloudflare, which we do not control, and any feedback or email you choose to send us. An email you send is kept only as long as needed to answer it, then deleted. We do not sell or share data, and we do not build profiles.</p>
+      </div>
+
+      <div class="card">
+        <h2>Your rights and complaints</h2>
+        <p>Under India's Digital Personal Data Protection Act, 2023, you can ask what personal data we hold about you, ask us to correct or delete it, and make a complaint. Your colleagues' list never reaches us, so for the list itself ask the organizer who ran your event. For anything we hold, write to the grievance contact below. We will reply as soon as we can.</p>
+        <p><strong>Grievance contact:</strong> Akash Bhalshankar, <a href="mailto:akashbhalshankar07@gmail.com">akashbhalshankar07@gmail.com</a></p>
+      </div>
+
+      <div class="card">
+        <h2>For organizers</h2>
+        <p>You decide what to do with your colleagues' names and contact details, so make sure you are allowed to use them for the event and tell people how they will be used. Our <a href="/terms/">terms</a> say more.</p>
+        __CONTACT_LINE__
+      </div>
+    </main>
+    <footer class="foot site-foot"><div class="wrap"><div class="foot-links"><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/licenses/">Licenses</a><a href="mailto:akashbhalshankar07@gmail.com">Contact</a></div><div class="foot-bottom"><span>&copy; 2026 SecretSantaFest</span><span class="credit">Made in India by Akash Bhalshankar</span></div></div></footer>
+  </body>
+</html>

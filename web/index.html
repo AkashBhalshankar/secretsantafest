@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>SecretSantaFest - Secret Santa for your team</title>
+    <meta name="description" content="Upload your list and run a fair Secret Santa draw in 60 seconds. Everything runs in your browser. Nothing is uploaded." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#b3261e" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="canonical" href="__BASE_URL__/" />
+    <meta property="og:title" content="SecretSantaFest - Secret Santa for your team" />
+    <meta property="og:description" content="Fair Secret Santa draws and event tools. Your list never leaves your browser." />
+    <meta property="og:url" content="__BASE_URL__/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="__BASE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="brand" href="/">SecretSantaFest</a>
+        <nav class="modes" aria-label="Mode"><button class="mode on" data-mode="santa">Secret Santa</button><button class="mode" data-mode="tools">Event tools</button></nav>
+        <button class="help-fb" id="feedback-top" type="button">Feedback</button>
+        <button class="help" id="help-btn" aria-label="Open the guide" title="Step-by-step guide"><span aria-hidden="true">?</span><span class="help-label"> Guide</span></button>
+      </div>
+    </header>
+    <main class="wrap" id="app"></main>
+    <footer class="foot site-foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="/">SecretSantaFest</a>
+            <p>Free Secret Santa and team event tools. Your list never leaves your browser.</p>
+          </div>
+          <nav aria-label="Tools">
+            <h3>Tools</h3>
+            <a href="/secret-santa-generator-india/">Secret Santa generator</a>
+            <a href="/random-name-picker/">Random name picker</a>
+            <a href="/random-team-generator/">Random team generator</a>
+            <a href="/excel-secret-santa/">Secret Santa from Excel</a>
+          </nav>
+          <nav aria-label="Templates">
+            <h3>Templates</h3>
+            <a href="/secretsantafest-template.xlsx" download>Excel template</a>
+            <a href="/secretsantafest-template.csv" download>CSV template</a>
+          </nav>
+          <nav aria-label="Company">
+            <h3>Legal</h3>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+            <a href="/licenses/">Licenses</a>
+            <a href="mailto:akashbhalshankar07@gmail.com">Contact</a>
+            <a id="feedback-link" href="#" hidden>Feedback</a>
+          </nav>
+          <div class="foot-settings">
+            <h3>Settings</h3>
+            <label class="season-switch"><input type="checkbox" id="season-toggle" checked> Festive look<span id="season-name"></span></label>
+            <a id="clear-data" href="#">Clear saved data</a>
+          </div>
+        </div>
+        <div class="foot-bottom"><span>&copy; 2026 SecretSantaFest</span><span class="credit">Made in India by Akash Bhalshankar</span></div>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

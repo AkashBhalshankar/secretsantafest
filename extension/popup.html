@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SecretSantaFest</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header><strong>SecretSantaFest</strong><a id="open-app" href="#" title="Open the full app with this list">Open full app &#8599;</a></header>
+
+    <section>
+      <label for="names">People <span id="count" class="muted"></span></label>
+      <textarea id="names" placeholder="Paste names, one per line. Or select names on any page, right-click and choose &quot;Add to Santa draw&quot;."></textarea>
+      <div class="row">
+        <button id="read-sel" title="Reads the text you selected on the current tab">Read selection from tab</button>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+      <p class="muted small">Tip for Google Sheets or Excel Online: copy the name cells, then paste here.</p>
+    </section>
+
+    <section>
+      <div class="two">
+        <div><label for="ev-name">Event</label><input id="ev-name" placeholder="Office Secret Santa"></div>
+        <div><label for="ev-budget">Budget (&#8377;)</label><input id="ev-budget" type="number" min="0" value="500"></div>
+      </div>
+      <div class="two">
+        <div><label for="ev-date">Reveal date</label><input id="ev-date" type="date"></div>
+        <div><label for="ev-giftby">Buy gift by</label><input id="ev-giftby" type="date"></div>
+      </div>
+      <label class="check"><input id="ev-remind" type="checkbox"> Remind me (notification and badge countdown)</label>
+    </section>
+
+    <section>
+      <button id="draw" class="primary">Quick draw</button>
+      <p id="msg" class="msg" role="status"></p>
+      <label class="check"><input id="hide" type="checkbox"> Hide pairs from me</label>
+      <div id="result"></div>
+    </section>
+
+    <p class="muted small foot">Stored only in this browser. Nothing is sent anywhere.</p>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "secretsantafest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "node scripts/copy-ocr.mjs && vite --config web/vite.config.js",
+    "build": "node scripts/make-seo-pages.mjs && node scripts/copy-ocr.mjs && vite build --config web/vite.config.js",
+    "preview": "vite preview --config web/vite.config.js",
+    "e2e": "playwright test",
+    "build:ext": "vite build --config extension/vite.config.js",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "canvas-confetti": "^1.9.4",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode": "^1.5.4",
+    "tesseract.js": "^7.0.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "vite": "^8.4.0"
+  }
+}
