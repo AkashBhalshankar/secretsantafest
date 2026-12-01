@@ -586,6 +586,7 @@ test('links from the extension (#feedback and #coffee) open the feedback form an
   await page.addInitScript(() => { try { localStorage.setItem('ssf-guide', '1'); } catch { /* ignore */ } });
   await page.goto('/#feedback');
   await expect(page.locator('.dlg')).toContainText('Tell us what you think');
+  await page.goto('/privacy/');
   await page.goto('/#coffee');
   await expect(page.locator('#cf-qr')).toBeVisible();
 });
