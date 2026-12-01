@@ -37,7 +37,12 @@ async function saveEvent() {
   await chrome.storage.local.set({ event });
 }
 
+function wireFooter() {
+  document.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); chrome.tabs.create({ url: WEB_URL + a.dataset.go }); }));
+}
+
 async function init() {
+  wireFooter();
   const { names, event } = await chrome.storage.local.get({ names: [], event: {} });
   $('names').value = names.join('\n');
   for (const [k, id] of Object.entries(EVENT_FIELDS)) if (event[k] !== undefined && event[k] !== '') $(id).value = event[k];

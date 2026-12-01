@@ -581,3 +581,11 @@ test('tool result prints as a branded report with header, footer and every row',
   for (const n of ['SecretSantaFest', 'Random numbers', 'Random numbers', 'Asha Rao', 'Ravi Kumar', 'Meera Nair', 'Dev Patel', 'Fairness code:', 'Made in India by Akash Bhalshankar']) expect(text).toContain(n);
   await expect(page.locator('iframe')).toHaveCount(0);
 });
+
+test('links from the extension (#feedback and #coffee) open the feedback form and the coffee sheet', async ({ page }) => {
+  await page.addInitScript(() => { try { localStorage.setItem('ssf-guide', '1'); } catch { /* ignore */ } });
+  await page.goto('/#feedback');
+  await expect(page.locator('.dlg')).toContainText('Tell us what you think');
+  await page.goto('/#coffee');
+  await expect(page.locator('#cf-qr')).toBeVisible();
+});

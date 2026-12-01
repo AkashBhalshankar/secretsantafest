@@ -16,7 +16,7 @@ import { startGuide, offerGuide } from './guide.js';
 import { festiveHtml } from './festive.js';
 import { purgeExpired, clearAll } from '../../core/retention.js';
 import { shareText, emailBody, mailLink, mailMergeCsv, mailSubject, composeUrl } from '../../core/messages.js';
-import { openFeedback, initCoffee } from './support.js';
+import { openFeedback, initCoffee, openFromHash } from './support.js';
 import { printSheetDoc } from './print-doc.js';
 
 initAnalytics();
@@ -671,6 +671,7 @@ const fbLink = document.getElementById('feedback-link');
 if (fbLink) { fbLink.hidden = false; fbLink.addEventListener('click', (e) => { e.preventDefault(); openFeedback(); }); }
 document.getElementById('feedback-top')?.addEventListener('click', openFeedback);
 initCoffee();
+openFromHash();
 document.getElementById('clear-data')?.addEventListener('click', (e) => {
   e.preventDefault();
   if (!store) return;

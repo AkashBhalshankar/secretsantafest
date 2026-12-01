@@ -25,3 +25,19 @@ ul.res { list-style: none; margin: 8px 0 0; padding: 0; max-height: 220px; overf
 ul.res li { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--line); }
 ul.res .to { color: var(--muted); font-size: 12px; }
 .foot { text-align: center; }
+
+/* Match the web app: Christmas red, Santa cap on the name, quiet footer */
+.brand { position: relative; display: inline-block; margin-left: 10px; font-size: 16px; font-weight: 700; color: var(--primary); }
+.brand::before { content: ''; position: absolute; left: -12px; top: -13px; width: 26px; height: 22px; transform: rotate(-16deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3 15C4 6 10 2 17 4c3 1 4 5 4 11z' fill='%23c62828'/%3E%3Crect x='1' y='13' width='22' height='5' rx='2.5' fill='%23fff' stroke='%23d9d3c5'/%3E%3Ccircle cx='20' cy='4' r='3' fill='%23fff' stroke='%23d9d3c5'/%3E%3C/svg%3E") no-repeat center / contain; }
+header { margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13px; margin: 0 0 8px; font-weight: 600; }
+button.primary { border-radius: 8px; }
+button.primary:hover { filter: brightness(0.94); }
+textarea:focus, input:focus { outline: 2px solid color-mix(in srgb, var(--primary) 35%, transparent); border-color: var(--primary); }
+footer { text-align: center; padding: 2px 0 4px; }
+footer .trust { margin: 0 0 8px; }
+footer nav { display: flex; justify-content: center; gap: 14px; margin-bottom: 8px; }
+footer nav a { color: var(--muted); font-size: 12px; text-decoration: none; }
+footer nav a:hover { color: var(--primary); text-decoration: underline; }
+.credit { margin: 0; font-size: 11px; color: #7a7f8c; }

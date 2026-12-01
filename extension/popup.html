@@ -7,10 +7,10 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <header><strong>SecretSantaFest</strong><a id="open-app" href="#" title="Open the full app with this list">Open full app &#8599;</a></header>
+    <header><span class="brand">SecretSantaFest</span><a id="open-app" href="#" title="Open the full app with this list">Open full app &#8599;</a></header>
 
     <section>
-      <label for="names">People <span id="count" class="muted"></span></label>
+      <h2>1. People <span id="count" class="muted"></span></h2>
       <textarea id="names" placeholder="Paste names, one per line. Or select names on any page, right-click and choose &quot;Add to Santa draw&quot;."></textarea>
       <div class="row">
         <button id="read-sel" title="Reads the text you selected on the current tab">Read selection from tab</button>
@@ -20,8 +20,9 @@
     </section>
 
     <section>
+      <h2>2. Event</h2>
       <div class="two">
-        <div><label for="ev-name">Event</label><input id="ev-name" placeholder="Office Secret Santa"></div>
+        <div><label for="ev-name">Event name</label><input id="ev-name" placeholder="Office Secret Santa"></div>
         <div><label for="ev-budget">Budget (&#8377;)</label><input id="ev-budget" type="number" min="0" value="500"></div>
       </div>
       <div class="two">
@@ -32,13 +33,18 @@
     </section>
 
     <section>
+      <h2>3. Draw</h2>
       <button id="draw" class="primary">Quick draw</button>
       <p id="msg" class="msg" role="status"></p>
       <label class="check"><input id="hide" type="checkbox"> Hide pairs from me</label>
       <div id="result"></div>
     </section>
 
-    <p class="muted small foot">Stored only in this browser. Nothing is sent anywhere.</p>
+    <footer>
+      <p class="muted small trust">Stored only in this browser. Nothing is sent anywhere.</p>
+      <nav><a href="#" data-go="/#feedback">Feedback</a><a href="#" data-go="/#coffee">Buy me a coffee</a><a href="#" data-go="/privacy/">Privacy</a></nav>
+      <p class="credit">Made in India by Akash Bhalshankar</p>
+    </footer>
     <script type="module" src="popup.js"></script>
   </body>
 </html>

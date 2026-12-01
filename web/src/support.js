@@ -74,7 +74,7 @@ export function openFeedback() {
 // ---------------- buy me a coffee ----------------
 const upiLink = (amount) => `upi://pay?pa=${encodeURIComponent(UPI)}&pn=${encodeURIComponent('Akash Bhalshankar')}&cu=INR&tn=${encodeURIComponent('SecretSantaFest coffee')}${amount ? `&am=${amount}` : ''}`;
 
-function openCoffee() {
+export function openCoffee() {
   if (COFFEE_URL && !UPI) { window.open(COFFEE_URL, '_blank', 'noopener'); return; }
   const { o } = overlay(`
     <button class="dlg-x ghost" data-close aria-label="Close">&#10005;</button>
@@ -112,4 +112,12 @@ export function initCoffee() {
   if (!UPI && !COFFEE_URL) return;
   if (document.body.classList.contains('embed')) return;
   setTimeout(showBubble, 800);
+}
+
+/** Links like /#feedback and /#coffee (used by the browser extension) open the form or the coffee sheet. */
+export function openFromHash() {
+  const h = location.hash;
+  if (h !== '#feedback' && h !== '#coffee') return;
+  history.replaceState(null, '', location.pathname + location.search);
+  setTimeout(() => (h === '#feedback' ? openFeedback() : openCoffee()), 400);
 }
