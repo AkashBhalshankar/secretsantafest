@@ -9,6 +9,20 @@
   <body>
     <header><span class="brand">SecretSantaFest</span><a id="open-app" href="#" title="Open the full app with this list">Open full app &#8599;</a></header>
 
+    <section class="hero">
+      <h1>Welcome to SecretSantaFest</h1>
+      <p class="muted">Free Secret Santa and team event tools. Your list never leaves your browser.</p>
+      <button id="go-santa" class="primary">&#127877; Start a Secret Santa</button>
+      <ul class="feat"><li>Private reveal links</li><li>Email and WhatsApp sending</li><li>Excel and CSV upload</li><li>9 languages</li></ul>
+    </section>
+
+    <section>
+      <h2>Event tools</h2>
+      <div id="tools" class="tools"></div>
+    </section>
+
+    <details class="quick">
+      <summary>Quick Secret Santa draw here</summary>
     <section>
       <h2>1. People <span id="count" class="muted"></span></h2>
       <textarea id="names" placeholder="Paste names, one per line. Or select names on any page, right-click and choose &quot;Add to Santa draw&quot;."></textarea>
@@ -39,6 +53,7 @@
       <label class="check"><input id="hide" type="checkbox"> Hide pairs from me</label>
       <div id="result"></div>
     </section>
+    </details>
 
     <footer>
       <p class="muted small trust">Stored only in this browser. Nothing is sent anywhere.</p>

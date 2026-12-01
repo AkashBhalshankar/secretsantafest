@@ -3,6 +3,7 @@ import { encodeLink } from '../core/link.js';
 import { encodeList } from '../core/handoff.js';
 import { parseNames, mergeNames } from './lib.js';
 import { WEB_URL } from './config.js';
+import { TOOL_LINKS } from './tools-list.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -43,6 +44,9 @@ function wireFooter() {
 
 async function init() {
   wireFooter();
+  $('tools').innerHTML = TOOL_LINKS.map(([id, icon, name]) => `<button type="button" class="tool" data-tool="${id}"><span aria-hidden="true">${icon}</span>${name}</button>`).join('');
+  $('tools').addEventListener('click', (e) => { const b = e.target.closest('[data-tool]'); if (b) chrome.tabs.create({ url: `${WEB_URL}/#start=${b.dataset.tool}` }); });
+  $('go-santa').addEventListener('click', () => chrome.tabs.create({ url: `${WEB_URL}/#start=santa` }));
   const { names, event } = await chrome.storage.local.get({ names: [], event: {} });
   $('names').value = names.join('\n');
   for (const [k, id] of Object.entries(EVENT_FIELDS)) if (event[k] !== undefined && event[k] !== '') $(id).value = event[k];
