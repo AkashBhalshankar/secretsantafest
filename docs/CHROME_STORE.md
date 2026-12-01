@@ -20,7 +20,7 @@ Steps:
 1. Register at https://chrome.google.com/webstore/devconsole (one-time USD 5 fee, 2-step verification on).
 2. New item > upload the zip.
 3. Fill the Store listing with the text below. Category: Productivity. Language: English.
-4. Privacy tab: paste the justifications below, tick the data-use declarations (no user data collected or sold), and set the privacy policy URL to `https://santa.akashbhalshankar.com/privacy/`.
+4. Privacy tab: paste the justifications below, tick the data-use declarations (no user data collected or sold), and set the privacy policy URL to `https://secretsantafest.akashavinash364.workers.dev/privacy/`.
 5. Distribution: Public (or Unlisted to test first). Submit for review (usually a few days).
 6. Every update: raise `version` in `extension/public/manifest.json`, `npm run build:ext`, zip again, upload.
 

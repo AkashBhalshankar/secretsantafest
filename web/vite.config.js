@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 const ENV = { ...loadEnv('production', resolve(import.meta.dirname, '..'), ''), ...process.env };
 const CONTACT = (ENV.VITE_CONTACT_EMAIL || 'akashbhalshankar07@gmail.com').trim();
 const contactLine = CONTACT ? `<p>Questions, a privacy request or a complaint? Write to Akash Bhalshankar at <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>` : '';
-const BASE = (ENV.VITE_BASE_URL || 'https://santa.akashbhalshankar.com').replace(/\/$/, '');
+const BASE = (ENV.VITE_BASE_URL || 'https://secretsantafest.akashavinash364.workers.dev').replace(/\/$/, '');
 const seoSlugs = existsSync(resolve(import.meta.dirname, 'seo-pages.json')) ? JSON.parse(readFileSync(resolve(import.meta.dirname, 'seo-pages.json'), 'utf8')) : [];
 
 // Serve /r (the reveal page) from r/index.html in dev and preview, like cleanUrls on Vercel.
