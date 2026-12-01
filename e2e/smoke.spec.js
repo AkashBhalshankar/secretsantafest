@@ -242,7 +242,7 @@ test('the coffee card is always there, opens a UPI code only when clicked, and s
   await expect(page.locator('#cf-qr')).toHaveCount(0); // nothing to pay with until the visitor clicks
   await page.locator('.coffee-main').click();
   await expect(page.locator('#cf-qr')).toBeVisible();
-  await expect(page.locator('#cf-pay')).toHaveAttribute('href', /^upi:\/\/pay\?pa=test%40upi/);
+  await expect(page.locator('#cf-pay')).toHaveAttribute('href', /^upi:\/\/pay\?pa=[^&]+&pn=/);
   await page.locator('#cf-amt [data-a="100"]').click();
   await expect(page.locator('#cf-pay')).toHaveAttribute('href', /am=100/);
   await page.locator('.dlg [data-close]').first().click();

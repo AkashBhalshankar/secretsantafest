@@ -16,7 +16,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npx vite preview --config web/vite.config.js --port 4173 --strictPort',
     url: 'http://localhost:4173',
-    env: { VITE_UPI_ID: 'test@upi' },
+    
     reuseExistingServer: true,
     timeout: 240_000,
   },

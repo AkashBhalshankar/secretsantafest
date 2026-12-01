@@ -1,7 +1,8 @@
 // Feedback form and the optional "buy me a coffee" pop-up.
 import QRCode from 'qrcode';
+import { DEFAULT_UPI } from './site-config.js';
 
-const REAL_UPI = (import.meta.env.VITE_UPI_ID || '').trim();
+const REAL_UPI = (import.meta.env.VITE_UPI_ID || DEFAULT_UPI).trim();
 const PREVIEW = import.meta.env.DEV && !REAL_UPI; // npm run dev without a UPI ID: show a marked preview
 const UPI = REAL_UPI || (PREVIEW ? 'your-upi-id@bank' : '');
 const COFFEE_URL = (import.meta.env.VITE_COFFEE_URL || '').trim();
