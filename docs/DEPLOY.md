@@ -53,3 +53,10 @@ The `api/` folder is not used (gift ideas run in the browser), so nothing else i
 - Add a Cloudflare rate-limiting rule for `/api/feedback` (Security > WAF) to stop spam.
 - For `npm run dev`, put `RESEND_API_KEY=...` in a `.env` file (git-ignored).
 - The coffee pop-up appears only when `VITE_UPI_ID` (or `VITE_COFFEE_URL`) is set at build time.
+
+## Cloudflare Workers (what the dashboard now offers)
+`wrangler.jsonc` and `worker/index.js` serve `dist/` and handle `POST /api/feedback`.
+- Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+- Build variables (Settings > Build > Variables and secrets): `NODE_VERSION=22`, `VITE_BASE_URL`, `VITE_UPI_ID`.
+- Runtime secrets (Settings > Variables and secrets): `RESEND_API_KEY`, `FEEDBACK_TO`.
+- Domain: Settings > Domains & routes > Add > Custom domain.
