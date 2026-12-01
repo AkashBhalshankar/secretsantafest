@@ -1,9 +1,10 @@
 {
+  // Optional Worker deployment (not used for Cloudflare Pages). Deploy with: npx wrangler deploy -c worker/wrangler.jsonc
   "name": "secretsantafest",
-  "main": "worker/index.js",
+  "main": "./index.js",
   "compatibility_date": "2026-01-01",
   "assets": {
-    "directory": "./dist",
+    "directory": "../dist",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

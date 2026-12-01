@@ -60,3 +60,10 @@ The `api/` folder is not used (gift ideas run in the browser), so nothing else i
 - Build variables (Settings > Build > Variables and secrets): `NODE_VERSION=22`, `VITE_BASE_URL`, `VITE_UPI_ID`.
 - Runtime secrets (Settings > Variables and secrets): `RESEND_API_KEY`, `FEEDBACK_TO`.
 - Domain: Settings > Domains & routes > Add > Custom domain.
+
+## Cloudflare Pages (recommended when the domain's DNS stays at your registrar)
+Dashboard: Workers & Pages > Create > "Looking to deploy Pages? Get started" > Import an existing Git repository.
+- Build command `npm run build`, output directory `dist`, framework preset None.
+- Variables: `NODE_VERSION=22`, `VITE_BASE_URL`, `VITE_UPI_ID`. Secrets (Settings > Variables and Secrets): `RESEND_API_KEY`, `FEEDBACK_TO`.
+- Custom domain: project > Custom domains > add `santa.yourdomain.com`, then add the CNAME it shows at your registrar.
+- `functions/api/feedback.js` becomes the `/api/feedback` endpoint automatically. The Worker config lives in `worker/` so Pages ignores it.
